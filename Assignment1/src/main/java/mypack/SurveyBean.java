@@ -1,7 +1,6 @@
 package mypack;
 import java.io.Serializable;
 import java.sql.*;
-import java.util.Arrays;
 
 public class SurveyBean implements Serializable {
     private String full_name;
@@ -11,12 +10,12 @@ public class SurveyBean implements Serializable {
     private String gender;
     private String qualification;
     private String employment;
-    private String[] skills;
+    private String skills;
     private int proficiency;
     private String resume;
     private String comments;
     
-    private final String url = "jdbc:mysql://localhost:3306/mysql?zeroDateTimeBehavior=CONVERT_TO_NULL";
+    private final String url = "jdbc:mysql://localhost:3306/survey?zeroDateTimeBehavior=CONVERT_TO_NULL";
     private final String user = "root";
     private final String password = "@Antonio50";
 
@@ -97,7 +96,7 @@ public class SurveyBean implements Serializable {
                     this.qualification = rs.getString("qualification");
                     this.employment = rs.getString("employment");
                     String skillsRaw = rs.getString("skills");
-                    this.skills = (skillsRaw != null && !skillsRaw.isEmpty()) ? skillsRaw.split(",") : new String[0];
+                    this.skills = (skillsRaw != null) ? skillsRaw : "";
                     this.proficiency = rs.getInt("proficiency");
                     this.resume = rs.getString("resume");
                     this.comments = rs.getString("comments");
@@ -129,8 +128,8 @@ public class SurveyBean implements Serializable {
     public String getEmployment() { return (employment == null || employment.isEmpty()) ? "Unemployed" : employment; }
     public void setEmployment(String employment) { this.employment = employment; }
 
-    public String[] getSkills() { return skills; }
-    public void setSkills(String[] skills) { this.skills = skills; }
+    public String getSkills() { return skills; }
+    public void setSkills(String skills) { this.skills = skills; }
 
     public int getProficiency() { return proficiency; }
     public void setProficiency(int proficiency) { this.proficiency = proficiency; }

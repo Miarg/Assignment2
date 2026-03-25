@@ -1,3 +1,6 @@
-com\mycompany\assignment1\resources\JakartaEE10Resource.class
 com\mycompany\assignment1\JakartaRestConfiguration.class
+com\mycompany\assignment1\resources\JakartaEE10Resource.class
+mypack\SurveyServlet.class
 mypack\SurveyBean.class
+mypack\DisplayServlet.class
+mypack\EditSurveyServlet.class
