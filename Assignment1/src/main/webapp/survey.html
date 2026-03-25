@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <link rel="stylesheet" href="style.css">
+        <title>Survey Form</title>
+    </head>
+    <body>
+
+    <h1>User Survey Form</h1>
+
+    <form action="ProcessSurvey.jsp" method="post">
+        
+        <fieldset>
+            <legend>Personal Information</legend>
+            <div>
+                <label>Full Name:</label>
+                <input type="text" name="full_name" required>
+            </div>
+            <div>
+                <label>Email:</label>
+                <input type="email" name="email" required>
+            </div>
+            <div>
+                <label>Phone:</label>
+                <input type="tel" name="phone" pattern="[0-9]{10}" placeholder="Valid Phone Number" required>
+            </div>
+            <div>
+                <label>Age:</label>
+                <input type="number" name="age" min="1" required>
+            </div>
+            <div>
+                <label>Gender:</label>
+                <div>
+                    <input type="radio" name="gender" value="Male" required> <label>Male</label>
+                    <input type="radio" name="gender" value="Female"> <label>Female</label>
+                    <input type="radio" name="gender" value="Other"> <label>Other</label>
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Education & Employment</legend>
+            <div>
+                <label>Highest Qualification:</label>
+                <select name="qualification">
+                    <option value="High School">High School</option>
+                    <option value="Bachelor's" selected>Bachelor's</option>
+                    <option value="Master's">Master's</option>
+                    <option value="PhD">PhD</option>
+                </select>
+            </div>
+            <div>
+                <label>Employment Status:</label>
+                <div>
+                    <input type="radio" name="employment" value="Student" required> <label>Student</label>
+                    <input type="radio" name="employment" value="Employed"> <label>Employed</label>
+                    <input type="radio" name="employment" value="Unemployed"> <label>Unemployed</label>
+                </div>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Technical Skills</legend>
+            <div>
+                <div>
+                    <input type="checkbox" name="skills" value="Java"> <label>Java</label>
+                    <input type="checkbox" name="skills" value="Python"> <label>Python</label>
+                    <input type="checkbox" name="skills" value="HTML/CSS"> <label>HTML/CSS</label>
+                    <input type="checkbox" name="skills" value="JavaScript"> <label>JavaScript</label>
+                </div>
+            </div>
+            <div>
+                <label>Rate your coding proficiency:</label>
+                <input type="range" name="proficiency" min="0" max="100">
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Upload Documents</legend>
+            <div>
+                <label>Upload Resume:</label>
+                <input type="file" name="resume">
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Feedback</legend>
+            <div>
+                <label>Any Comments:</label>
+                <textarea name="comments" rows="4"></textarea>
+            </div>
+        </fieldset>
+
+        <div class="button-container" >
+            <input type="submit" value="Submit Survey">
+        </div>
+
+    </form>
+
+</body>
+</html>
